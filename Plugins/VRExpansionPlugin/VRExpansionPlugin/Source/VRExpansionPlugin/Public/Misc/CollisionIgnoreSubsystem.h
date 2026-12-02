@@ -124,8 +124,8 @@ public:
 			return false;
 		
 		return(
-			(Prim1.Get() == Other.Prim1.Get() || Prim1.Get() == Other.Prim2.Get()) &&
-			(Prim2.Get() == Other.Prim1.Get() || Prim2.Get() == Other.Prim2.Get())
+			(Prim1.Get() == Other.Prim1.Get() && Prim2.Get() == Other.Prim2.Get()) ||
+			(Prim1.Get() == Other.Prim2.Get() && Prim2.Get() == Other.Prim1.Get())
 			);
 	}
 
@@ -162,11 +162,12 @@ public:
 		BoneName2 = tN;
 	}
 
+	// Bodies are matched by handle as well as bone name, two meshes sharing a skeleton have the same bone names
 	FORCEINLINE bool operator==(const FCollisionIgnorePair& Other) const
 	{
 		return (
-			(BoneName1 == Other.BoneName1 || BoneName1 == Other.BoneName2) &&
-			(BoneName2 == Other.BoneName2 || BoneName2 == Other.BoneName1)
+			(Actor1 == Other.Actor1 && BoneName1 == Other.BoneName1 && Actor2 == Other.Actor2 && BoneName2 == Other.BoneName2) ||
+			(Actor1 == Other.Actor2 && BoneName1 == Other.BoneName2 && Actor2 == Other.Actor1 && BoneName2 == Other.BoneName1)
 			);
 	}
 
